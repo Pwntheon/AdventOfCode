@@ -21,4 +21,4 @@ const test = (result, expected, label = "") => {
   index++;
 };
 
-export { test };
+export default test;

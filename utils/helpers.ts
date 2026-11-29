@@ -1,5 +1,5 @@
 import { writeFileSync } from "fs";
-import { test } from "./test";
+import test from "./test";
 
 function lines(i: string) {
   return i.split(/\r?\n/);

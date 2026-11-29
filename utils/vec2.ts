@@ -1,4 +1,4 @@
-import { test } from "./test";
+import test from "./test";
 
 // Slightly higher epsilon than minimum, to allow for
 // more than one operation without rounding in between

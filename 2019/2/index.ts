@@ -1,4 +1,6 @@
-import { test, load, pipe } from "@utils";
+import load from "utils/input";
+import pipe from "utils/pipe";
+import test from "utils/test"
 
 // Create pipe. Add input parsing steps with .then()
 const parseInput = pipe<string>()

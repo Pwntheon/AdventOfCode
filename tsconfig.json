@@ -3,7 +3,6 @@
     "module": "ESNext",
     "esModuleInterop": true,
     "target": "ESNext",
-    "moduleResolution": "Node10",
     "outDir": "dist",
     "forceConsistentCasingInFileNames": true,
     "noFallthroughCasesInSwitch": true,
@@ -14,10 +13,9 @@
     "inlineSourceMap": true,
     "allowImportingTsExtensions": true,
     "noEmit": true,
-    "baseUrl": ".",
     "paths": {
-      "@utils": [
-        "./utils/index"
+      "utils/*": [
+        "./utils/*"
       ]
     }
   },

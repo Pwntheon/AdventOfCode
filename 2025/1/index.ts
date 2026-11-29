@@ -1,4 +1,6 @@
-import { test, load, pipe } from "@utils";
+import load from "utils/input";
+import pipe from "utils/pipe";
+import test from "utils/test"
 import { lines, map } from "utils/helpers";
 
 // Create pipe. Add input parsing steps with .then()

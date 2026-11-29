@@ -1,6 +1,6 @@
 import { lines } from "./helpers";
 import pipe from "./pipe";
-import { test } from "./test";
+import test from "./test";
 import Vec2i from "./vec2";
 
 export type GridOptions = {

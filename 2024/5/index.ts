@@ -1,4 +1,6 @@
-import { test, load, pipe } from "@utils";
+import load from "utils/input";
+import pipe from "utils/pipe";
+import test from "utils/test"
 import { lines, map, split } from "utils/helpers";
 
 type Rule = { first: string; second: string };
