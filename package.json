@@ -5,7 +5,7 @@
   "type": "module",
   "main": "index.ts",
   "scripts": {
-    "start": "set YEAR=2015&&set NODE_PATH=./&& tsx index.ts",
+    "start": "set YEAR=2026&&set NODE_PATH=./&& tsx index.ts",
     "util": "set NODE_PATH=./&& tsx utiltest.ts",
     "test": "test"
   },
