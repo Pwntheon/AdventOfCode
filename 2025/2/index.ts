@@ -6,7 +6,7 @@ import { flat, lines, map, split } from "utils/helpers";
 import { range } from "utils/range";
 
 // Create pipe. Add input parsing steps with .then()
-const parseInput = pipe<string>()
+const parseInput = pipe<string>(true)
   .then(lines)
   .then(split(","))
   .then((i) => i[0])

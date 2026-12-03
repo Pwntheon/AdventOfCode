@@ -1,4 +1,4 @@
-import { lines, map } from "utils/helpers";
+import { lines, map, toMap } from "utils/helpers";
 import load from "utils/input";
 import pipe from "utils/pipe";
 import test from "utils/test";
@@ -13,9 +13,11 @@ const parseInput = pipe<string>().then(lines);
 const { data, loadRaw, loadFile } = load(parseInput);
 
 const part1 = (input: typeof data) => {
-  const counts: Map<string, number> = new Map();
-  input.forEach((e) => counts.set(e, (counts.get(e) || 0) + 1));
+  
+  const solver = pipe<typeof data>()
+    .then(toMap<string, number>((a => a), ((a, acc) =>(acc.get(a) || 0) +1)));
 
+    const counts = solver(input);
   const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1]);
   return sorted.slice(0, 3).reduce((acc, curr) => acc * parseInt(curr[0], 10), 1)
 };

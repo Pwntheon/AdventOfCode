@@ -8,16 +8,33 @@ type Pipe<A, B> = Fn<A, B> & {
   then<C>(g: Fn<B, C>): Pipe<A, C>;
 };
 
+function logDebug(name: string, obj: any) {
+  console.log(name);
+  console.dir(obj, {
+    maxArrayLength: 5,
+    maxStringLength: 30,
+    depth: 4,
+    colors: true,
+  });
+}
+
 // Builds the `id` function as a Pipe.
-function pipe<A>(): Pipe<A, A> {
+function pipe<A>(debug = false): Pipe<A, A> {
   // Accept a function, and promise to augment it.
   function _pipe<A, B>(f: Fn<A, B>): Pipe<A, B> {
     // Take our function and start adding stuff.
     return Object.assign(f, {
       // Accept a function to tack on, also with augmentations.
       then<C>(g: Fn<B, C>): Pipe<A, C> {
+        if (!debug) return _pipe<A, C>((a) => g(f(a)));
+
+        const name = g.name || "anonymous function";
         // Compose the functions!
-        return _pipe<A, C>((a) => g(f(a)));
+        return _pipe<A, C>((a) => {
+          const result = g(f(a));
+          logDebug(name, result);
+          return result;
+        });
       },
     });
   }

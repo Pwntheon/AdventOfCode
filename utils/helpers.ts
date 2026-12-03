@@ -21,6 +21,14 @@ function match(exp: RegExp) {
   return (i: string) => Array.from(i.matchAll(exp), (e) => e[0]);
 }
 
+function toMap<T, O>(deriveKey: ((e: T) => string), deriveValue: ((e: T, acc: Map<string, O>) => O)): ((i: T[]) => Map<string, O>) {
+  return (a: T[]) => {
+    const result = new Map<string, O>();
+    a.forEach(e => result.set(deriveKey(e), deriveValue(e, result)))
+    return result;
+  }
+}
+
 function rotate<T extends any[][]>(i: T): T {
   let result = [] as unknown[][];
   i.forEach((col, y) =>
@@ -33,12 +41,16 @@ function rotate<T extends any[][]>(i: T): T {
 }
 
 function split(token?: string) {
+  return (i: string[]) => i.map(splitSingle(token));
+}
+
+function splitSingle(token?: string) {
   const splitter =
     typeof token === "string"
       ? (i: string) => i.trim().split(token)
       : (i: string) => i.trim().split(/\s+/);
-  return (i: string[]) => {
-    return i.map(splitter);
+  return (i: string) => {
+    return splitter(i)
   };
 }
 
@@ -114,7 +126,9 @@ export {
   map,
   sum,
   mul,
+  toMap,
   split,
+  splitSingle,
   rotate,
   match,
   logToFile,
