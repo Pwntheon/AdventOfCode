@@ -83,7 +83,6 @@ export const Unit = {
 };
 
 
-console.log("vec2 ran")
 if(process.env.TEST === "true") {
 
     const SE = new Vec2i(1, -1);

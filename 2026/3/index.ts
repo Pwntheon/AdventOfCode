@@ -7,6 +7,47 @@ import Vec2i, { Unit } from "utils/vec2";
 // Create pipe. Add input parsing steps with .then()
 const parseInput = pipe<string>();
 
+function* allBoxes(grid: Grid) {
+  for (let x = 0; x < grid.width - 1; ++x) {
+    for (let y = 0; y < grid.height - 1; ++y) {
+      const topLeft = new Vec2i(x, y);
+      const maxSize = Math.min(grid.width - topLeft.x, grid.height - topLeft.y);
+      for (let size = 1; size < maxSize; ++size) {
+        yield { topLeft, size };
+      }
+    }
+  }
+}
+
+function *getSquares(grid: Grid, topLeft: Vec2i, size: number) {
+  for(const potentialSquare of getAllRotations({
+    a: topLeft,
+    b: topLeft.add(Unit.E.mul(size)),
+    c: topLeft.add(Unit.SE.mul(size)),
+    d: topLeft.add(Unit.S.mul(size)),
+  }, size)) {
+    if(grid.at(potentialSquare.a) !== "#") continue;
+    if(grid.at(potentialSquare.b) !== "#") continue;
+    if(grid.at(potentialSquare.c) !== "#") continue;
+    if(grid.at(potentialSquare.d) !== "#") continue;
+    yield potentialSquare;
+  }
+}
+
+type Square = {a: Vec2i, b: Vec2i, c: Vec2i, d: Vec2i};
+
+function *getAllRotations(square: Square, size: number) {
+  for(let i = 0; i < size; ++i) {
+    yield {
+      a: square.a.add(Unit.E.mul(i)),
+      b: square.b.add(Unit.S.mul(i)),
+      c: square.c.add(Unit.W.mul(i)),
+      d: square.d.add(Unit.N.mul(i)),
+    }
+  }
+}
+
+
 // Find all #'s in the grid that have at least one row\column of space to the right\bottom for a box
 function findValidTopLeftCorners(grid: Grid) {
   return grid.findAll("#").filter((n) => {
@@ -26,14 +67,14 @@ function validBoxesFrom(grid: Grid, topLeft: Vec2i) {
 
   // For each size, look for # in each corner
   // Using unit vectors multiplied by size to find the other corners
-  for (let size = 2; size < maxSize; ++size) {
+  for (let size = 1; size < maxSize; ++size) {
     const topRight = topLeft.add(Unit.E.mul(size));
     if (grid.at(topRight) !== "#") continue;
     const bottomLeft = topLeft.add(Unit.S.mul(size));
     if (grid.at(bottomLeft) !== "#") continue;
     const bottomRight = topLeft.add(Unit.SE.mul(size));
     if (grid.at(bottomRight) !== "#") continue;
-    result.push({ topLeft, size });
+    result.push({ topLeft, size: size + 1 });
   }
   return result;
 }
@@ -57,12 +98,8 @@ const part1 = (input: typeof data) => {
 };
 
 const part2 = (input: typeof data) => {
-  const solver = pipe<typeof data>();
-
-  let result = solver(input);
-
-  result = "Not solved";
-  return result;
+  const grid = new Grid(input);
+  return allBoxes(grid).flatMap(box => getSquares(grid, box.topLeft, box.size)).toArray().length;
 };
 
 // Base test - check that input is not empty
@@ -85,10 +122,29 @@ test(
   validBoxesFrom(example1, new Vec2i(0, 0)).map(
     (box) => `${box.topLeft.toString()}x${box.size}`,
   ).join(" "),
-  "[0,0]x2 [0,0]x4",
+  "[0,0]x3 [0,0]x5",
   "Valid boxes with top left corner [0,0] in example 1",
 );
 test(findAllValidBoxes(example1).length, 5, "Example 1 should have 5 valid boxes");
+
+const example2 = new Grid(`#####
+#####
+#####
+#####
+#####
+`);
+test(findAllValidBoxes(example2).length, 30, "Example 2 should have 30 valid boxes");
+
+const example3 = new Grid(`..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..
+`);
+const ex3Boxes = allBoxes(example3).flatMap(box => getSquares(example3, box.topLeft, box.size)).toArray();
+test(ex3Boxes.length, 6, "Rotated boxes in example 3")
 
 // Time and log results
 console.time("Part 1");
