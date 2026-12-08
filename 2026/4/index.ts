@@ -25,11 +25,11 @@ const parseInput = pipe<string>()
    *          ??G // okay, and we're done
    */
 
-function findMinimumInstructionsForPrint(barcode: string, barcodeLength = 8) {
-  for(let cutSize = 1; cutSize < barcodeLength; ++cutSize) {
+function findMinimumInstructionsForPrint(barcode: string) {
+  for(let cutSize = 1; cutSize < barcode.length; ++cutSize) {
     const buckets: Record<string, string[]> = {};
     let validCut = true;
-    for(let i = 0; i < barcodeLength; ++i) {
+    for(let i = 0; i < barcode.length; ++i) {
       const bucket = i % cutSize;
       buckets[bucket] = buckets[bucket] || [];
       let value = barcode.at(i);
@@ -41,7 +41,7 @@ function findMinimumInstructionsForPrint(barcode: string, barcodeLength = 8) {
     }
     if(validCut) return cutSize;
   }
-  return barcodeLength;
+  return barcode.length;
 }
 
 function isBucketValid(bucket: string[]) {
@@ -69,7 +69,7 @@ const part2 = (input: typeof data) => {
   const solver = pipe<typeof data>()
 
   const longBardode = solver(input).join("");
-  return findMinimumInstructionsForPrint(longBardode, longBardode.length);
+  return findMinimumInstructionsForPrint(longBardode);
 };
 
 // Base test - check that input is not empty
